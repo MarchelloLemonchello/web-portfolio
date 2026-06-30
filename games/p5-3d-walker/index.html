@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Псевдо-3D бродилка</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0d0d0d;
+            overflow: hidden;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            height: 100vh;
+            margin: 0;
+        }
+        #game-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            /* больше не центрируем – холст будет абсолютно позиционирован */
+        }
+        canvas {
+            display: block;
+            position: absolute;
+
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+            border-radius: 12px;
+            margin: 200px 400px;
+        }
+
+        /* Кнопки – слева сверху, поверх холста */
+        .top-bar {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+            pointer-events: none;
+        }
+        .top-bar .btn {
+            pointer-events: auto;
+        }
+
+        .btn {
+            background: rgba(30, 30, 30, 0.85);
+            backdrop-filter: blur(4px);
+            border: 1px solid #3a3a3a;
+            color: #e0e0e0;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s, border-color 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            user-select: none;
+        }
+        .btn:hover {
+            background: rgba(50, 50, 50, 0.9);
+            border-color: #666;
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-back {
+            padding-left: 14px;
+        }
+        .btn-info {
+            background: rgba(40, 40, 60, 0.85);
+        }
+        .btn-info:hover {
+            background: rgba(60, 60, 90, 0.9);
+            border-color: #7a7ac0;
+        }
+
+        /* Попап */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            pointer-events: auto;
+        }
+        .popup-overlay.active {
+            display: flex;
+        }
+        .popup-box {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem 2rem 1.8rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            color: #e0e0e0;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .popup-box h2 {
+            font-weight: 300;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .popup-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c0c0c0;
+            margin-bottom: 1.5rem;
+        }
+        .popup-close {
+            background: #2a2a2a;
+            border: none;
+            color: #ccc;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            float: right;
+        }
+        .popup-close:hover {
+            background: #3a3a3a;
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                top: 10px;
+                left: 10px;
+                gap: 8px;
+            }
+            .btn {
+                padding: 6px 14px;
+                font-size: 0.85rem;
+            }
+            .popup-box {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-wrapper">
+    <!-- Кнопки -->
+    <div class="top-bar">
+        <a href="../../index.html" class="btn btn-back">← Назад в хаб</a>
+        <button class="btn btn-info" id="infoBtn">📖 Описание</button>
+    </div>
+
+    <!-- Попап -->
+    <div class="popup-overlay" id="infoPopup">
+        <div class="popup-box">
+            <h2>Псевдо-3D бродилка</h2>
+            <p>
+                Это демо – бродилка с рейкастингом, созданная на p5.js.<br><br>
+                <strong>Управление:</strong><br>
+                <kbd>W</kbd> / <kbd>↑</kbd> – вперёд<br>
+                <kbd>S</kbd> / <kbd>↓</kbd> – назад<br>
+                <kbd>A</kbd> / <kbd>←</kbd> – поворот налево<br>
+                <kbd>D</kbd> / <kbd>→</kbd> – поворот направо
+            </p>
+            <button class="popup-close" id="closePopup">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<!-- Подключаем p5.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+<!-- Основной скетч -->
+<script src="sketch.js"></script>
+
+<!-- Логика попапа и перенос canvas в #game-wrapper -->
+<script>
+    (function() {
+        // --- Попап ---
+        const popup = document.getElementById('infoPopup');
+        const infoBtn = document.getElementById('infoBtn');
+        const closeBtn = document.getElementById('closePopup');
+
+        function openPopup() {
+            popup.classList.add('active');
+        }
+        function closePopup() {
+            popup.classList.remove('active');
+        }
+
+        infoBtn.addEventListener('click', openPopup);
+        closeBtn.addEventListener('click', closePopup);
+        popup.addEventListener('click', function(e) {
+            if (e.target === popup) closePopup();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && popup.classList.contains('active')) {
+                closePopup();
+            }
+        });
+
+        // --- Перенос canvas в #game-wrapper ---
+        // p5 создаёт canvas и добавляет его в body (если не указан parent).
+        // Переместим его в наш контейнер, чтобы он был внутри #game-wrapper.
+        setTimeout(function() {
+            const canvas = document.querySelector('canvas');
+            const wrapper = document.getElementById('game-wrapper');
+            if (canvas && wrapper) {
+                // Если canvas уже внутри wrapper, ничего не делаем
+                if (canvas.parentNode !== wrapper) {
+                    wrapper.appendChild(canvas);
+                }
+            }
+        }, 100); // небольшая задержка, чтобы p5 успел создать canvas
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "-app": "Scene Editor - Phaser Editor v2.1.8",
+  "-version": 1,
+  "compilerLang": "JAVA_SCRIPT_6",
+  "displayList": {
+    "-id": "8d715559-399d-42e9-9525-4a1dc0336b31",
+    "-type": "DisplayList",
+    "children": [
+      {
+        "-id": "e5b2fcfc-7a9b-43b6-9771-29b05807538f",
+        "-type": "Image",
+        "children": [],
+        "variableName": "back",
+        "variableField": true,
+        "scaleX": 2,
+        "scaleY": 2,
+        "originX": 0,
+        "originY": 0,
+        "textureKey": "textures",
+        "textureFrame": "back"
+      },
+      {
+        "-id": "abe5ff97-958b-4c8c-b301-72aa61bd3cb4",
+        "-type": "Image",
+        "children": [],
+        "variableName": "magicStick",
+        "variableField": true,
+        "x": 992,
+        "y": 240,
+        "textureKey": "textures",
+        "textureFrame": "magicStick"
+      },
+      {
+        "-id": "3fb43541-dbb1-4f2f-bd7f-29e1ec93c93a",
+        "-type": "Image",
+        "children": [],
+        "variableName": "vines",
+        "variableField": true,
+        "x": 336,
+        "y": 208,
+        "scaleX": 2,
+        "scaleY": 2,
+        "textureKey": "textures",
+        "textureFrame": "vines"
+      }
+    ]
+  },
+  "groups": {
+    "-id": "89eecac1-e75a-4225-a3ba-7ac59572410e",
+    "-type": "Groups",
+    "children": []
+  },
+  "snapEnabled": true,
+  "backgroundColor": "98,105,125",
+  "borderWidth": 1248,
+  "borderHeight": 508,
+  "onlyGenerateMethods": true,
+  "createMethodName": "_create",
+  "methodContextType": "SCENE",
+  "sceneKey": "Scene1"
+}

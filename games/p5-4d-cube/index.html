@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Визуализатор 4D-куба</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            background: #0d0d0d;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: row;
+        }
+
+        /* Боковая панель (game-wrapper) */
+        #game-wrapper {
+            width: 220px;               /* фиксированная ширина */
+            background: rgba(20, 20, 30, 0.9);
+            backdrop-filter: blur(4px);
+            border-right: 1px solid #2a2a2a;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex-shrink: 0;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .btn {
+            background: rgba(50, 50, 70, 0.6);
+            border: 1px solid #3a3a3a;
+            color: #e0e0e0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            user-select: none;
+            font-weight: 400;
+        }
+        .btn:hover {
+            background: rgba(70, 70, 100, 0.8);
+            border-color: #666;
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .btn-info {
+            background: rgba(40, 40, 80, 0.6);
+        }
+        .btn-info:hover {
+            background: rgba(60, 60, 120, 0.8);
+            border-color: #7a7ac0;
+        }
+
+        /* Основной контент (main) – центрируем canvas */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #0d0d0d;
+            position: relative;
+        }
+        main canvas {
+            display: block;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+            border-radius: 12px;
+        }
+
+        /* Попап – поверх всего */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .popup-overlay.active {
+            display: flex;
+        }
+        .popup-box {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem 2rem 1.8rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            color: #e0e0e0;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .popup-box h2 {
+            font-weight: 300;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .popup-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #c0c0c0;
+            margin-bottom: 1.5rem;
+        }
+        .popup-close {
+            background: #2a2a2a;
+            border: none;
+            color: #ccc;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            float: right;
+        }
+        .popup-close:hover {
+            background: #3a3a3a;
+            color: #fff;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+            #game-wrapper {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                padding: 12px;
+                border-right: none;
+                border-bottom: 1px solid #2a2a2a;
+                flex-wrap: wrap;
+                gap: 10px;
+                position: sticky;
+                top: 0;
+            }
+            .btn {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+            }
+            main {
+                height: calc(100vh - 70px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Боковая панель -->
+<div id="game-wrapper">
+    <a href="../../index.html" class="btn">← Назад в хаб</a>
+    <button class="btn btn-info" id="infoBtn">📖 Описание</button>
+</div>
+
+<!-- Основной контент -->
+<main id="main-content">
+    <!-- Сюда p5 поместит canvas через parent('main-content') -->
+</main>
+
+<!-- Попап -->
+<div class="popup-overlay" id="infoPopup">
+    <div class="popup-box">
+        <h2>🔮 Визуализатор 4D-куба</h2>
+        <p>
+            Проекция 4-мерного гиперкуба (тессеракта) на плоскость.<br><br>
+            Куб автоматически вращается в 4 измерениях.<br>
+            <strong>Без управления</strong> – просто наблюдайте.
+        </p>
+        <button class="popup-close" id="closePopup">Закрыть</button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="sketch.js"></script>
+
+<script>
+    (function() {
+        const popup = document.getElementById('infoPopup');
+        const infoBtn = document.getElementById('infoBtn');
+        const closeBtn = document.getElementById('closePopup');
+
+        function openPopup() {
+            popup.classList.add('active');
+        }
+        function closePopup() {
+            popup.classList.remove('active');
+        }
+
+        infoBtn.addEventListener('click', openPopup);
+        closeBtn.addEventListener('click', closePopup);
+        popup.addEventListener('click', function(e) {
+            if (e.target === popup) closePopup();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && popup.classList.contains('active')) {
+                closePopup();
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>

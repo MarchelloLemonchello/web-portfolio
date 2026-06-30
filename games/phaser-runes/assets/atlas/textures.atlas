@@ -1,0 +1,321 @@
+{
+  "version": 3,
+  "files": [
+    "Design/wizard_1.png",
+    "Design/wizard1.png",
+    "Design/wizard2.png",
+    "Design/wizard3.png",
+    "Design/wizard4.png",
+    "Design/wizard5.png",
+    "Design/wizard6.png",
+    "Design/wizard7.png",
+    "Design/wizard8.png",
+    "Design/back.png",
+    "Design/magicStick.png",
+    "Design/vines.png"
+  ],
+  "settings": {
+    "pot": false,
+    "paddingX": 2,
+    "paddingY": 2,
+    "edgePadding": true,
+    "duplicatePadding": false,
+    "rotation": false,
+    "minWidth": 16,
+    "minHeight": 16,
+    "maxWidth": 1024,
+    "maxHeight": 1024,
+    "square": false,
+    "stripWhitespaceX": true,
+    "stripWhitespaceY": true,
+    "alphaThreshold": 0,
+    "filterMin": "Nearest",
+    "filterMag": "Nearest",
+    "wrapX": "ClampToEdge",
+    "wrapY": "ClampToEdge",
+    "format": "RGBA8888",
+    "alias": true,
+    "outputFormat": "png",
+    "jpegQuality": 0.8999999761581421,
+    "ignoreBlankImages": true,
+    "fast": false,
+    "debug": false,
+    "silent": false,
+    "combineSubdirectories": false,
+    "flattenPaths": false,
+    "premultiplyAlpha": false,
+    "useIndexes": false,
+    "bleed": true,
+    "limitMemory": false,
+    "grid": false,
+    "atlasExtension": ".atlas",
+    "multiatlas": true,
+    "includeNumberOfFolders": 0
+  },
+  "pages": [{"frames": [
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 624,
+        "h": 254
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 624,
+        "h": 254
+      },
+      "sourceSize": {
+        "w": 624,
+        "h": 254
+      },
+      "name": "back",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 682,
+        "y": 154,
+        "w": 14,
+        "h": 16
+      },
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 0,
+        "w": 14,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 16
+      },
+      "name": "magicStick",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 628,
+        "y": 205,
+        "w": 79,
+        "h": 51
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 2,
+        "w": 79,
+        "h": 51
+      },
+      "sourceSize": {
+        "w": 83,
+        "h": 67
+      },
+      "name": "vines",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 628,
+        "y": 107,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 7,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard1",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 682,
+        "y": 172,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 6,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard2",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 628,
+        "y": 74,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 7,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard3",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 649,
+        "y": 107,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 7,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard4",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 628,
+        "y": 41,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 5,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard5",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 649,
+        "y": 74,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 8,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard6",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 628,
+        "y": 8,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 5,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard7",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 649,
+        "y": 41,
+        "w": 19,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 8,
+        "y": 1,
+        "w": 19,
+        "h": 31
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "name": "wizard8",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 628,
+        "y": 140,
+        "w": 52,
+        "h": 63
+      },
+      "spriteSourceSize": {
+        "x": 6,
+        "y": 1,
+        "w": 52,
+        "h": 63
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "name": "wizard_1",
+      "regionIndex": -1
+    }
+  ]}]
+}

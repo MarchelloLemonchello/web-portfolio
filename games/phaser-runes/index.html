@@ -1,0 +1,254 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name=viewport content="width=device-width, initial-scale=1">
+
+	<title>Game1</title>
+	<script src="https://cdn.jsdelivr.net/npm/pathseg@1.2.1/pathseg.js"></script>
+
+	<!-- p5.js библиотека -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+
+	<!-- ml5.js для hand pose detection -->
+	<script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+
+	<script src="lib/phaser.js"></script>
+
+	<!-- Ваши скрипты -->
+	<script src="js/NotificationSystem.js"></script>
+	<script src="js/p5/SymbolRecognizer.js"></script>
+	<script src="js/p5/PointStabilizer.js"></script>
+	<script src="js/p5/ParticleSystem.js"></script>
+	<script src="js/p5/SpellEffect.js"></script>
+	<script src="js/p5/P5Manager.js"></script>
+	<script src="js/p5/P5CameraSketch.js"></script>
+	<script src="Scene1.js"></script>
+	<script src="main.js"></script>
+
+	<style>
+		/* Общие стили */
+		body {
+			background: black;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+		}
+
+		/* Контейнер для p5 (камера) */
+		#p5-container {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			display: none;
+			z-index: 10000;
+			background: rgba(0, 0, 0, 0.3);
+		}
+		#p5-container.active {
+			display: block;
+		}
+
+		/* --- Блок кнопок в левом верхнем углу --- */
+		.top-left-buttons {
+			position: fixed;
+			top: 20px;
+			left: 20px;
+			z-index: 999;
+			display: flex;
+			flex-direction: column; /* вертикально, подряд */
+			gap: 12px;
+			align-items: flex-start;
+		}
+
+		/* Общий стиль кнопок */
+		.top-btn {
+			background: rgba(0, 0, 0, 0.5);
+			backdrop-filter: blur(4px);
+			color: #fff;
+			font-family: 'Segoe UI', Roboto, sans-serif;
+			font-size: 1rem;
+			padding: 10px 18px;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			border-radius: 30px;
+			cursor: pointer;
+			text-decoration: none;
+			transition: background 0.2s, transform 0.1s;
+			user-select: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			letter-spacing: 0.3px;
+			background-color: rgba(0,0,0,0.6);
+			box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+		}
+		.top-btn:hover {
+			background: rgba(255, 255, 255, 0.15);
+		}
+		.top-btn:active {
+			transform: scale(0.95);
+		}
+		/* Стрелка назад */
+		#button_back::before {
+			content: "←";
+			font-size: 1.2rem;
+			line-height: 1;
+		}
+		/* Кнопка описания – иконка вопроса */
+		#button_info::before {
+			content: "?";
+			font-size: 1.2rem;
+			font-weight: bold;
+			line-height: 1;
+		}
+
+		/* --- Попап (модальное окно) --- */
+		.popup-overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.7);
+			backdrop-filter: blur(6px);
+			z-index: 99999;
+			display: none; /* скрыт по умолчанию */
+			justify-content: center;
+			align-items: center;
+			animation: fadeIn 0.3s ease;
+		}
+		.popup-overlay.active {
+			display: flex;
+		}
+		.popup-content {
+			background: #1a1a1a;
+			border: 1px solid #333;
+			border-radius: 20px;
+			padding: 2.5rem 2rem;
+			max-width: 600px;
+			width: 90%;
+			max-height: 80vh;
+			overflow-y: auto;
+			color: #e0e0e0;
+			font-family: 'Segoe UI', Roboto, sans-serif;
+			box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+			position: relative;
+		}
+		.popup-content h2 {
+			margin-top: 0;
+			color: #fff;
+			font-weight: 300;
+			letter-spacing: 1px;
+			border-bottom: 1px solid #333;
+			padding-bottom: 0.5rem;
+		}
+		.popup-content p {
+			line-height: 1.7;
+			color: #ccc;
+			margin: 1rem 0;
+		}
+		.popup-content ul {
+			padding-left: 1.2rem;
+			color: #bbb;
+		}
+		.popup-content ul li {
+			margin: 0.6rem 0;
+		}
+		.close-popup {
+			position: absolute;
+			top: 15px;
+			right: 20px;
+			background: none;
+			border: none;
+			color: #aaa;
+			font-size: 2rem;
+			cursor: pointer;
+			transition: color 0.2s;
+			line-height: 1;
+		}
+		.close-popup:hover {
+			color: #fff;
+		}
+		/* Анимация появления */
+		@keyframes fadeIn {
+			from { opacity: 0; }
+			to { opacity: 1; }
+		}
+	</style>
+</head>
+
+<body>
+
+<!-- Контейнер для Phaser -->
+<div id="game-container"></div>
+
+<!-- Контейнер для p5 (камера) -->
+<div id="p5-container"></div>
+
+<!-- Блок кнопок в левом верхнем углу -->
+<div class="top-left-buttons">
+	<a href="../../index.html" class="top-btn" id="button_back" title="Вернуться в портфолио">На главную</a>
+	<button class="top-btn" id="button_info" title="Что это за демо?">Описание демо</button>
+</div>
+
+<!-- Попап с описанием -->
+<div class="popup-overlay" id="demo-popup">
+	<div class="popup-content">
+		<button class="close-popup" id="close-popup-btn">&times;</button>
+		<h2>🧙 О демо-версии</h2>
+		<p>
+			Это демонстрационное приложение создано для показа возможностей <strong>машинного зрения</strong>
+			с помощью библиотеки <strong>ml5.js</strong> и захвата движения через веб-камеру.
+		</p>
+		<p>
+			<strong>Управление:</strong> перемещение персонажа – стрелочки <kbd>←↑↓→</kbd>, взаимодействие – клавиша <kbd>E</kbd>.
+		</p>
+		<p><strong>Сценарий прохождения:</strong></p>
+		<ul>
+			<li>Пройдите направо к статуе, чтобы взять <strong>волшебную палочку</strong> (нажмите <kbd>E</kbd> рядом).</li>
+			<li>Подойдите к <strong>лианам</strong> (зарослям) и снова нажмите <kbd>E</kbd>.</li>
+			<li>На экране появится изображение с вашей веб-камеры.</li>
+			<li><strong>Нарисуйте правой рукой символ огня</strong>  – рисование происходит, когда вы соединяете большой и указательный пальцы вместе.</li>
+			<li>Символ огня:</li>>
+			<img src="assets/sign.png">
+			<li>Затем <strong>поднимите левую ладонь</strong> и задержите её на <strong>5 секунд</strong> – после этого произойдёт заклинание.</li>
+		</ul>
+		<p style="font-style: italic; color: #888; margin-top: 1.5rem;">Демо заканчивается после успешного каста.</p>
+	</div>
+</div>
+
+<!-- Простой скрипт для управления попапом -->
+<script>
+	(function() {
+		const popup = document.getElementById('demo-popup');
+		const infoBtn = document.getElementById('button_info');
+		const closeBtn = document.getElementById('close-popup-btn');
+
+		function openPopup() {
+			popup.classList.add('active');
+		}
+		function closePopup() {
+			popup.classList.remove('active');
+		}
+
+		infoBtn.addEventListener('click', openPopup);
+		closeBtn.addEventListener('click', closePopup);
+		// Клик по фону (оверлею) тоже закрывает
+		popup.addEventListener('click', function(e) {
+			if (e.target === popup) {
+				closePopup();
+			}
+		});
+		// Закрытие по Escape
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape' && popup.classList.contains('active')) {
+				closePopup();
+			}
+		});
+	})();
+</script>
+
+</body>
+</html>

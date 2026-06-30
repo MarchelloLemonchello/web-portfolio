@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+	<title>searchForValentine</title>
+	<style>
+		/* Сброс и база */
+		html, body {
+			margin: 0;
+			padding: 0;
+			height: 100%;
+		}
+		body {
+			background-color: #0d0d0d;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			touch-action: none;
+			font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+			position: relative; /* для позиционирования кнопок */
+		}
+
+		/* Канвас с фиксированным размером */
+		#canvas {
+			width: 1152px;
+			height: 648px;
+			display: block;
+			box-shadow: 0 0 30px rgba(0,0,0,0.7);
+			border-radius: 12px;
+		}
+		#canvas:focus {
+			outline: none;
+		}
+
+		/* Стили для оверлея загрузки (оставлены как были) */
+		#status, #status-splash, #status-progress {
+			position: absolute;
+			left: 0;
+			right: 0;
+		}
+		#status, #status-splash {
+			top: 0;
+			bottom: 0;
+		}
+		#status {
+			background-color: #242424;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			visibility: hidden;
+		}
+		#status-splash {
+			max-height: 100%;
+			max-width: 100%;
+			margin: auto;
+		}
+		#status-splash.show-image--false {
+			display: none;
+		}
+		#status-splash.fullsize--true {
+			height: 100%;
+			width: 100%;
+			object-fit: contain;
+		}
+		#status-splash.use-filter--false {
+			image-rendering: pixelated;
+		}
+		#status-progress, #status-notice {
+			display: none;
+		}
+		#status-progress {
+			bottom: 10%;
+			width: 50%;
+			margin: 0 auto;
+		}
+		#status-notice {
+			background-color: #5b3943;
+			border-radius: 0.5rem;
+			border: 1px solid #9b3943;
+			color: #e0e0e0;
+			font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+			line-height: 1.3;
+			margin: 0 2rem;
+			overflow: hidden;
+			padding: 1rem;
+			text-align: center;
+			z-index: 1;
+		}
+
+		/* ---------- КНОПКИ ---------- */
+		.top-bar {
+			position: absolute;
+			top: 20px;
+			left: 20px;
+			z-index: 20;
+			display: flex;
+			gap: 12px;
+			pointer-events: none; /* клики проходят сквозь фон */
+		}
+		.top-bar .btn {
+			pointer-events: auto; /* кнопки кликабельны */
+		}
+		.btn {
+			background: rgba(30, 30, 30, 0.85);
+			backdrop-filter: blur(4px);
+			border: 1px solid #3a3a3a;
+			color: #e0e0e0;
+			padding: 10px 18px;
+			border-radius: 30px;
+			font-size: 0.95rem;
+			font-weight: 400;
+			cursor: pointer;
+			transition: background 0.2s, transform 0.1s, border-color 0.2s;
+			text-decoration: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+			user-select: none;
+		}
+		.btn:hover {
+			background: rgba(50, 50, 50, 0.9);
+			border-color: #666;
+			transform: translateY(-2px);
+		}
+		.btn:active {
+			transform: scale(0.96);
+		}
+		.btn-back {
+			padding-left: 14px;
+		}
+		.btn-info {
+			background: rgba(40, 40, 60, 0.85);
+		}
+		.btn-info:hover {
+			background: rgba(60, 60, 90, 0.9);
+			border-color: #7a7ac0;
+		}
+
+		/* ---------- ПОПАП ---------- */
+		.popup-overlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.7);
+			backdrop-filter: blur(6px);
+			display: none;
+			justify-content: center;
+			align-items: center;
+			z-index: 100;
+			pointer-events: auto;
+		}
+		.popup-overlay.active {
+			display: flex;
+		}
+		.popup-box {
+			background: #1a1a1a;
+			border: 1px solid #333;
+			border-radius: 24px;
+			max-width: 500px;
+			width: 90%;
+			padding: 2rem 2rem 1.8rem;
+			box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+			color: #e0e0e0;
+			animation: fadeIn 0.3s ease;
+		}
+		@keyframes fadeIn {
+			from { opacity: 0; transform: scale(0.95); }
+			to { opacity: 1; transform: scale(1); }
+		}
+		.popup-box h2 {
+			font-weight: 300;
+			font-size: 1.8rem;
+			margin-bottom: 1rem;
+			color: #fff;
+		}
+		.popup-box p {
+			font-size: 1rem;
+			line-height: 1.7;
+			color: #c0c0c0;
+			margin-bottom: 1.5rem;
+		}
+		.popup-box kbd {
+			background: #2a2a2a;
+			padding: 0.1rem 0.5rem;
+			border-radius: 4px;
+			font-size: 0.9rem;
+			border: 1px solid #444;
+		}
+		.popup-close {
+			background: #2a2a2a;
+			border: none;
+			color: #ccc;
+			padding: 8px 24px;
+			border-radius: 40px;
+			font-size: 0.9rem;
+			cursor: pointer;
+			transition: background 0.2s;
+			float: right;
+		}
+		.popup-close:hover {
+			background: #3a3a3a;
+			color: #fff;
+		}
+
+		/* Адаптив для маленьких экранов */
+		@media (max-width: 1200px) {
+			#canvas {
+				width: 100%;
+				height: auto;
+				aspect-ratio: 1152 / 648;
+			}
+		}
+		@media (max-width: 600px) {
+			.top-bar {
+				top: 10px;
+				left: 10px;
+				gap: 8px;
+			}
+			.btn {
+				padding: 6px 14px;
+				font-size: 0.85rem;
+			}
+			.popup-box {
+				padding: 1.5rem;
+			}
+		}
+	</style>
+	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+	<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+</head>
+<body>
+<!-- КНОПКИ -->
+<div class="top-bar">
+	<a href="../../index.html" class="btn btn-back">← Назад в хаб</a>
+	<button class="btn btn-info" id="infoBtn">📖 Описание</button>
+</div>
+
+<!-- ПОПАП -->
+<div class="popup-overlay" id="infoPopup">
+	<div class="popup-box">
+		<h2>❤️ Квест Валентинка</h2>
+		<p>
+			Классический топ-даун квест в стиле «Зельда».<br><br>
+			<strong>Управление:</strong><br>
+			<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> – движение<br>
+			<kbd>Z</kbd> – взаимодействие (взять предмет, открыть сундук)<br>
+			<kbd>X</kbd> – пролистывание диалогов
+		</p>
+		<button class="popup-close" id="closePopup">Закрыть</button>
+	</div>
+</div>
+
+<!-- КАНВАС И ОВЕРЛЕЙ ЗАГРУЗКИ (без изменений) -->
+<canvas id="canvas" width="1152" height="648">
+	Your browser does not support the canvas tag.
+</canvas>
+
+<noscript>
+	Your browser does not support JavaScript.
+</noscript>
+
+<div id="status">
+	<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="Cat.png" alt="">
+	<progress id="status-progress"></progress>
+	<div id="status-notice"></div>
+</div>
+
+<script src="index.js"></script>
+<script>
+	// GODOT_CONFIG с canvasResizePolicy = 0 (не масштабировать)
+	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":467120,"index.wasm":52126319},"focusCanvas":true,"gdextensionLibs":[]};
+	const GODOT_THREADS_ENABLED = false;
+	const engine = new Engine(GODOT_CONFIG);
+
+	(function () {
+		const statusOverlay = document.getElementById('status');
+		const statusProgress = document.getElementById('status-progress');
+		const statusNotice = document.getElementById('status-notice');
+
+		let initializing = true;
+		let statusMode = '';
+
+		function setStatusMode(mode) {
+			if (statusMode === mode || !initializing) {
+				return;
+			}
+			if (mode === 'hidden') {
+				statusOverlay.remove();
+				initializing = false;
+				return;
+			}
+			statusOverlay.style.visibility = 'visible';
+			statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+			statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+			statusMode = mode;
+		}
+
+		function setStatusNotice(text) {
+			while (statusNotice.lastChild) {
+				statusNotice.removeChild(statusNotice.lastChild);
+			}
+			const lines = text.split('\n');
+			lines.forEach((line) => {
+				statusNotice.appendChild(document.createTextNode(line));
+				statusNotice.appendChild(document.createElement('br'));
+			});
+		}
+
+		function displayFailureNotice(err) {
+			console.error(err);
+			if (err instanceof Error) {
+				setStatusNotice(err.message);
+			} else if (typeof err === 'string') {
+				setStatusNotice(err);
+			} else {
+				setStatusNotice('An unknown error occurred.');
+			}
+			setStatusMode('notice');
+			initializing = false;
+		}
+
+		const missing = Engine.getMissingFeatures({
+			threads: GODOT_THREADS_ENABLED,
+		});
+
+		if (missing.length !== 0) {
+			if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+				let serviceWorkerRegistrationPromise;
+				try {
+					serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+				} catch (err) {
+					serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+				}
+				Promise.race([
+					serviceWorkerRegistrationPromise.then((registration) => {
+						if (registration != null) {
+							return Promise.reject(new Error('Service worker already exists.'));
+						}
+						return registration;
+					}).then(() => engine.installServiceWorker()),
+					new Promise((resolve) => {
+						setTimeout(() => resolve(), 2000);
+					}),
+				]).then(() => {
+					window.location.reload();
+				}).catch((err) => {
+					console.error('Error while registering service worker:', err);
+				});
+			} else {
+				const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+				displayFailureNotice(missingMsg + missing.join('\n'));
+			}
+		} else {
+			setStatusMode('progress');
+			engine.startGame({
+				'onProgress': function (current, total) {
+					if (current > 0 && total > 0) {
+						statusProgress.value = current;
+						statusProgress.max = total;
+					} else {
+						statusProgress.removeAttribute('value');
+						statusProgress.removeAttribute('max');
+					}
+				},
+			}).then(() => {
+				setStatusMode('hidden');
+			}, displayFailureNotice);
+		}
+	}());
+
+	// ---------- ЛОГИКА ПОПАПА ----------
+	(function() {
+		const popup = document.getElementById('infoPopup');
+		const infoBtn = document.getElementById('infoBtn');
+		const closeBtn = document.getElementById('closePopup');
+
+		function openPopup() {
+			popup.classList.add('active');
+		}
+		function closePopup() {
+			popup.classList.remove('active');
+		}
+
+		infoBtn.addEventListener('click', openPopup);
+		closeBtn.addEventListener('click', closePopup);
+		popup.addEventListener('click', function(e) {
+			if (e.target === popup) closePopup();
+		});
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'Escape' && popup.classList.contains('active')) {
+				closePopup();
+			}
+		});
+	})();
+</script>
+</body>
+</html>
