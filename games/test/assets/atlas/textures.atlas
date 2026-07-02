@@ -1,0 +1,216 @@
+{
+  "version": 3,
+  "files": [
+    "Design/Property 1=5 1.png",
+    "Design/Property 1=active angry-1.png",
+    "Design/Property 1=active angry-2.png",
+    "Design/Property 1=active angry.png",
+    "Design/Property 1=active happy-1.png",
+    "Design/Property 1=active happy-2.png",
+    "Design/Property 1=active happy.png",
+    "Design/Property 1=Default-1.png",
+    "Design/Property 1=Default.png",
+    "Design/button_desktop.png",
+    "Design/button_mobile.png",
+    "Design/order.png",
+    "Design/Property 1=truly-1.png",
+    "Design/Property 1=truly.png",
+    "Design/Property 1=untruly-1.png",
+    "Design/Property 1=untruly.png",
+    "Design/table.png"
+  ],
+  "settings": {
+    "pot": false,
+    "paddingX": 2,
+    "paddingY": 2,
+    "edgePadding": true,
+    "duplicatePadding": false,
+    "rotation": false,
+    "minWidth": 16,
+    "minHeight": 16,
+    "maxWidth": 1024,
+    "maxHeight": 1024,
+    "square": false,
+    "stripWhitespaceX": true,
+    "stripWhitespaceY": true,
+    "alphaThreshold": 0,
+    "filterMin": "Nearest",
+    "filterMag": "Nearest",
+    "wrapX": "ClampToEdge",
+    "wrapY": "ClampToEdge",
+    "format": "RGBA8888",
+    "alias": true,
+    "outputFormat": "png",
+    "jpegQuality": 0.8999999761581421,
+    "ignoreBlankImages": true,
+    "fast": false,
+    "debug": false,
+    "silent": false,
+    "combineSubdirectories": false,
+    "flattenPaths": false,
+    "premultiplyAlpha": false,
+    "useIndexes": false,
+    "bleed": true,
+    "limitMemory": false,
+    "grid": false,
+    "atlasExtension": ".atlas",
+    "multiatlas": true,
+    "includeNumberOfFolders": 0
+  },
+  "pages": [{"frames": [
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 407,
+        "y": 178,
+        "w": 369,
+        "h": 131
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 369,
+        "h": 131
+      },
+      "sourceSize": {
+        "w": 369,
+        "h": 131
+      },
+      "name": "Property 1=truly",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 314,
+        "y": 5,
+        "w": 167,
+        "h": 68
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 167,
+        "h": 68
+      },
+      "sourceSize": {
+        "w": 167,
+        "h": 69
+      },
+      "name": "Property 1=truly-1",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 407,
+        "y": 75,
+        "w": 369,
+        "h": 101
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 369,
+        "h": 101
+      },
+      "sourceSize": {
+        "w": 369,
+        "h": 124
+      },
+      "name": "Property 1=untruly",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 483,
+        "y": 19,
+        "w": 167,
+        "h": 54
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 167,
+        "h": 54
+      },
+      "sourceSize": {
+        "w": 167,
+        "h": 55
+      },
+      "name": "Property 1=untruly-1",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 310,
+        "h": 78
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 310,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 310,
+        "h": 78
+      },
+      "name": "button_desktop",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 652,
+        "y": 21,
+        "w": 152,
+        "h": 52
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 52
+      },
+      "name": "button_mobile",
+      "regionIndex": -1
+    },
+    {
+      "trimmed": true,
+      "rotated": false,
+      "frame": {
+        "x": 2,
+        "y": 82,
+        "w": 403,
+        "h": 227
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 31,
+        "w": 403,
+        "h": 227
+      },
+      "sourceSize": {
+        "w": 421,
+        "h": 263
+      },
+      "name": "order",
+      "regionIndex": -1
+    }
+  ]}]
+}

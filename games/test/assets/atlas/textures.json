@@ -1,0 +1,158 @@
+{
+  "textures": [{
+    "image": "textures.png",
+    "frames": [
+      {
+        "filename": "truly_desktop",
+        "trimmed": true,
+        "rotated": false,
+        "frame": {
+          "x": 407,
+          "y": 178,
+          "w": 369,
+          "h": 131
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0,
+          "w": 369,
+          "h": 131
+        },
+        "sourceSize": {
+          "w": 369,
+          "h": 131
+        }
+      },
+      {
+        "filename": "truly_mobile",
+        "trimmed": true,
+        "rotated": false,
+        "frame": {
+          "x": 314,
+          "y": 5,
+          "w": 167,
+          "h": 68
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0,
+          "w": 167,
+          "h": 68
+        },
+        "sourceSize": {
+          "w": 167,
+          "h": 69
+        }
+      },
+      {
+        "filename": "untruly_desktop",
+        "trimmed": true,
+        "rotated": false,
+        "frame": {
+          "x": 407,
+          "y": 75,
+          "w": 369,
+          "h": 101
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0,
+          "w": 369,
+          "h": 101
+        },
+        "sourceSize": {
+          "w": 369,
+          "h": 124
+        }
+      },
+      {
+        "filename": "untruly_mobile",
+        "trimmed": true,
+        "rotated": false,
+        "frame": {
+          "x": 483,
+          "y": 19,
+          "w": 167,
+          "h": 54
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0,
+          "w": 167,
+          "h": 54
+        },
+        "sourceSize": {
+          "w": 167,
+          "h": 55
+        }
+      },
+      {
+        "filename": "button_desktop",
+        "trimmed": true,
+        "rotated": false,
+        "frame": {
+          "x": 2,
+          "y": 2,
+          "w": 310,
+          "h": 78
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0,
+          "w": 310,
+          "h": 78
+        },
+        "sourceSize": {
+          "w": 310,
+          "h": 78
+        }
+      },
+      {
+        "filename": "button_mobile",
+        "trimmed": true,
+        "rotated": false,
+        "frame": {
+          "x": 652,
+          "y": 21,
+          "w": 152,
+          "h": 52
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 0,
+          "w": 152,
+          "h": 52
+        },
+        "sourceSize": {
+          "w": 152,
+          "h": 52
+        }
+      },
+      {
+        "filename": "order",
+        "trimmed": true,
+        "rotated": false,
+        "frame": {
+          "x": 2,
+          "y": 82,
+          "w": 403,
+          "h": 227
+        },
+        "spriteSourceSize": {
+          "x": 0,
+          "y": 31,
+          "w": 403,
+          "h": 227
+        },
+        "sourceSize": {
+          "w": 421,
+          "h": 263
+        }
+      }
+    ]
+  }],
+  "meta": {
+    "app": "Phaser Editor - Atlas Generator",
+    "version": "2"
+  }
+}

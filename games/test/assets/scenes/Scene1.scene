@@ -1,0 +1,30 @@
+{
+  "-app": "Scene Editor - Phaser Editor v2.1.8",
+  "-version": 1,
+  "compilerLang": "JAVA_SCRIPT_6",
+  "displayList": {
+    "-id": "8d715559-399d-42e9-9525-4a1dc0336b31",
+    "-type": "DisplayList",
+    "children": [{
+      "-id": "e43bf6b3-da09-4592-b964-0ac39c4bc24f",
+      "-type": "Image",
+      "children": [],
+      "variableName": "order",
+      "variableField": false,
+      "x": 960,
+      "y": 818.3485717773438,
+      "textureKey": "textures",
+      "textureFrame": "order"
+    }]
+  },
+  "groups": {
+    "-id": "89eecac1-e75a-4225-a3ba-7ac59572410e",
+    "-type": "Groups",
+    "children": []
+  },
+  "borderWidth": 1920,
+  "borderHeight": 1080,
+  "createMethodName": "_create",
+  "methodContextType": "SCENE",
+  "sceneKey": "Scene1"
+}

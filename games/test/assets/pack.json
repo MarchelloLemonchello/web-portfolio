@@ -1,0 +1,87 @@
+{
+  "section1": {"files": [
+    {
+      "type": "animation",
+      "key": "animations",
+      "url": "assets/animations.json"
+    },
+    {
+      "type": "sceneFile",
+      "key": "Scene1",
+      "url": "assets/scenes/Scene1.js"
+    },
+    {
+      "type": "multiatlas",
+      "key": "textures",
+      "url": "assets/atlas/textures.json",
+      "path": "assets/atlas"
+    },
+    {
+      "type": "image",
+      "key": "bgDesktop",
+      "url": "assets/images/BG_Desktop.png"
+    },
+    {
+      "type": "image",
+      "key": "bgMobile",
+      "url": "assets/images/BG_mobile.png"
+    },
+    {
+      "type": "image",
+      "key": "table",
+      "url": "assets/images/table.png"
+    },
+    {
+      "type": "image",
+      "key": "person1_default",
+      "url": "assets/images/person1_default.png"
+    },
+    {
+      "type": "image",
+      "key": "person1_happy",
+      "url": "assets/images/person1_happy.png"
+    },
+    {
+      "type": "image",
+      "key": "person1_angry",
+      "url": "assets/images/person1_angry.png"
+    },
+    {
+      "type": "image",
+      "key": "person2_default",
+      "url": "assets/images/person2_default.png"
+    },
+    {
+      "type": "image",
+      "key": "person2_happy",
+      "url": "assets/images/person2_happy.png"
+    },
+    {
+      "type": "image",
+      "key": "person2_angry",
+      "url": "assets/images/person2_angry.png"
+    },
+    {
+      "type": "image",
+      "key": "person3_default",
+      "url": "assets/images/person3_default.png"
+    },
+    {
+      "type": "image",
+      "key": "person3_happy",
+      "url": "assets/images/person3_happy.png"
+    },
+    {
+      "type": "image",
+      "key": "person3_angry",
+      "url": "assets/images/person3_angry.png"
+    }
+  ]},
+  "meta": {
+    "generated": "1563370262414",
+    "app": "Phaser Editor 2D - Asset Pack Editor - 2.1.3",
+    "contentType": "Phaser v3 Asset Pack",
+    "url": "https://phasereditor2d.com",
+    "version": "2"
+  }
+}
